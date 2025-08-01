@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corazón Animado</title>
+  <style>
+    body {
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    canvas {
+      background-color: black;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" width="800" height="600"></canvas>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    function hearta(k) {
+      return 15 * Math.sin(k) ** 3;
+    }
+
+    function heartb(k) {
+      return 12 * Math.cos(k) 
+           - 5 * Math.cos(2 * k) 
+           - 2 * Math.cos(3 * k) 
+           - Math.cos(4 * k);
+    }
+
+    ctx.translate(canvas.width / 2, canvas.height / 2); // Centro del lienzo
+    ctx.fillStyle = "red";
+
+    let i = 0;
+    function drawHeart() {
+      if (i > 6000) return;
+      let k = i * 0.01; // Escala para suavizar
+      let x = hearta(k) * 20;
+      let y = -heartb(k) * 20; // Invertido porque canvas y aumenta hacia abajo
+
+      ctx.fillRect(x, y, 2, 2);
+      i++;
+      requestAnimationFrame(drawHeart);
+    }
+
+    drawHeart();
+  </script>
+</body>
+</html>
